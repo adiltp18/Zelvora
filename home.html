@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZELVORA | Step Into Your Style</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050505;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080808;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #c49b65;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #c49b65;
+}
+
+/* HERO */
+.hero {
+    min-height: 620px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 70% 50%, #303030 0%, transparent 48%),
+        linear-gradient(110deg, #050505 0%, #101010 52%, #202020 100%);
+}
+
+.hero-content {
+    width: 50%;
+    padding: 70px 0 70px 8%;
+    position: relative;
+    z-index: 4;
+    animation: slideUp 1s ease forwards;
+}
+
+.small-heading {
+    color: #c49b65;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    color: #c49b65;
+}
+
+.hero-content p {
+    max-width: 430px;
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 38px;
+}
+
+/* EXPLORE BUTTON */
+.explore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 28px;
+    border: 1px solid #c49b65;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: .4s ease;
+    animation: buttonGlow 3s infinite;
+}
+
+.explore-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #c49b65;
+    transition: .5s;
+    z-index: -1;
+}
+
+.explore-btn:hover::before {
+    left: 0;
+}
+
+.explore-btn:hover {
+    color: #080808;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(196,155,101,.25);
+}
+
+.arrow {
+    font-size: 20px;
+    transition: .3s;
+}
+
+.explore-btn:hover .arrow {
+    transform: translateX(7px);
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(196,155,101,0);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(196,155,101,.18);
+    }
+}
+
+/* PRODUCT IMAGE */
+.product-stage {
+    width: 58%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #202020;
+}
+
+.product-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 64%;
+    animation: imageReveal 1.5s ease forwards;
+}
+
+/* LEFT DARK FADE */
+.product-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.80) 0%,
+        rgba(0,0,0,.55) 20%,
+        rgba(0,0,0,.20) 42%,
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+/* SOFT IMAGE OVERLAY */
+.product-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: radial-gradient(
+        ellipse at 85% 8%,
+        rgba(25,25,25,.55) 0%,
+        rgba(25,25,25,.35) 25%,
+        rgba(25,25,25,.15) 48%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+/* ANIMATIONS */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* FOOTER */
+footer {
+    min-height: 100px;
+    padding: 30px 6%;
+    background: #080808;
+    border-top: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.footer-logo span {
+    color: #c49b65;
+}
+
+footer p {
+    color: #777;
+    font-size: 12px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    header {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    nav {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 750px;
+        align-items: flex-start;
+    }
+
+    .hero-content {
+        width: 100%;
+        padding: 55px 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 45px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .product-stage {
+        width: 100%;
+        height: 390px;
+        top: auto;
+        bottom: 0;
+    }
+
+    .product-stage::before {
+        background: linear-gradient(
+            180deg,
+            #101010 0%,
+            rgba(16,16,16,.4) 35%,
+            transparent 75%
+        );
+    }
+
+    .product-stage::after {
+        display: none;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <a href="home.html" class="logo">
+        ZELVORA<span>.</span>
+    </a>
+
+    <nav>
+        <a href="home.html" class="active">HOME</a>
+        <a href="collections.html">COLLECTIONS</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="login.html">LOG OUT</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-heading">
+            WELCOME TO ZELVORA
+        </div>
+
+        <h1>
+            STEP INTO<br>
+            YOUR <span>STYLE.</span>
+        </h1>
+
+        <p>
+            Discover your perfect style with ZELVORA.
+            Explore premium footwear collections designed
+            for comfort, confidence and everyday fashion.
+        </p>
+
+        <a href="collections.html" class="explore-btn">
+            EXPLORE COLLECTION
+            <span class="arrow">→</span>
+        </a>
+
+    </div>
+
+    <div class="product-stage">
+        <img src="images/ellora9.jpg" alt="ELLORA Slippers">
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">
+        ZELVORA<span>.</span>
+    </div>
+
+    <p>STEP INTO YOUR STYLE.</p>
+
+    <p>© 2026 ZELVORA. ALL RIGHTS RESERVED.</p>
+</footer>
+
+</body>
+</html>

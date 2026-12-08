@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZELVORA | Explore Collections</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #eee;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    height: 85px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    color: #e8e5e1;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.logout {
+    background: #ddd;
+    color: #111;
+    border: none;
+    padding: 13px 23px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 65px 15px 55px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 65px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #d8d5d2;
+    animation: fadeUp 1s ease;
+}
+
+/* BRAND CARDS */
+.brands-container {
+    width: 92%;
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    padding-bottom: 65px;
+}
+
+.brand-card {
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #292929;
+    background:
+        radial-gradient(circle at center, #202020 0%, #101010 45%, #080808 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: .5s ease;
+    animation: fadeUp 1s ease both;
+}
+
+.brand-card:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.brand-card:nth-child(3) {
+    animation-delay: .4s;
+}
+
+.brand-card:hover {
+    transform: translateY(-8px);
+    border-color: #ddd;
+    box-shadow: 0 15px 35px #000;
+}
+
+/* CIRCLE ANIMATION */
+.circle {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid #303030;
+    border-radius: 50%;
+    transition: .7s;
+}
+
+.circle.two {
+    width: 200px;
+    height: 200px;
+}
+
+.brand-card:hover .circle {
+    transform: scale(1.2) rotate(30deg);
+    border-color: #666;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.brand-content h2 {
+    font-size: 36px;
+    letter-spacing: 7px;
+    margin-bottom: 22px;
+    color: #e5e2df;
+}
+
+.brand-content p {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #999;
+    margin-bottom: 35px;
+}
+
+.explore {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #aaa;
+    transition: .3s;
+}
+
+.explore:hover {
+    color: white;
+    letter-spacing: 6px;
+    border-color: white;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid #222;
+    text-align: center;
+    padding: 22px;
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .brands-container {
+        gap: 14px;
+    }
+
+    .brand-card {
+        height: 280px;
+    }
+
+    .brand-content h2 {
+        font-size: 25px;
+        letter-spacing: 4px;
+    }
+
+    .brand-content p {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    header {
+        height: auto;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 45px 12px 35px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        letter-spacing: 3px;
+    }
+
+    .brands-container {
+        grid-template-columns: 1fr;
+        width: 88%;
+        gap: 18px;
+    }
+
+    .brand-card {
+        height: 270px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ZELVORA.</div>
+
+    <nav>
+        <a href="home.html">HOME</a>
+        <a href="collections.html">COLLECTIONS</a>
+        <a href="contact.html">CONTACT</a>
+        <button class="logout" onclick="logout()">LOGOUT</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <p class="subtitle">DISCOVER YOUR STYLE</p>
+    <h1>EXPLORE COLLECTIONS.</h1>
+</section>
+
+<section class="brands-container">
+
+    <!-- ELLORA -->
+    <div class="brand-card">
+        <div class="circle"></div>
+        <div class="circle two"></div>
+
+        <div class="brand-content">
+            <h2>ELLORA</h2>
+            <p>STYLE MEETS COMFORT</p>
+            <a href="ellora.html" class="explore">
+                EXPLORE →
+            </a>
+        </div>
+    </div>
+
+    <!-- GRAVOZ -->
+    <div class="brand-card">
+        <div class="circle"></div>
+        <div class="circle two"></div>
+
+        <div class="brand-content">
+            <h2>GRAVOZ</h2>
+            <p>WALK YOUR WAY</p>
+            <a href="gravoz.html" class="explore">
+                EXPLORE →
+            </a>
+        </div>
+    </div>
+
+    <!-- JACKROB -->
+    <div class="brand-card">
+        <div class="circle"></div>
+        <div class="circle two"></div>
+
+        <div class="brand-content">
+            <h2>JACKROB</h2>
+            <p>DEFINE YOUR LOOK</p>
+            <a href="jackrob.html" class="explore">
+                EXPLORE →
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 ZELVORA. ALL RIGHTS RESERVED.
+</footer>
+
+<script>
+function logout() {
+    localStorage.removeItem("zelvoraLoggedIn");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

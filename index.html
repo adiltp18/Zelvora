@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZELVORA | Luxury Footwear</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050505;
+    color: white;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    height: 90px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 7px;
+}
+
+.logo span {
+    color: #888;
+}
+
+.header-text {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #aaa;
+}
+
+/* MAIN */
+
+.main {
+    min-height: calc(100vh - 90px);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 55px 9%;
+    gap: 70px;
+}
+
+/* LEFT CONTENT */
+
+.intro {
+    animation: appear 1s ease;
+}
+
+.tagline {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    font-size: clamp(55px, 7vw, 95px);
+    line-height: 1;
+    letter-spacing: -4px;
+}
+
+.intro h1 span {
+    color: #777;
+}
+
+.intro p {
+    color: #aaa;
+    line-height: 2;
+    margin-top: 30px;
+    max-width: 400px;
+    font-size: 14px;
+}
+
+.brands {
+    margin-top: 55px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.brands span {
+    font-size: 12px;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 8px;
+}
+
+/* LOGIN PANEL */
+
+.login-area {
+    background: #101010;
+    border: 1px solid #333;
+    padding: 45px 38px;
+    max-width: 440px;
+    width: 100%;
+    margin: auto;
+    animation: appear 1s ease;
+}
+
+.login-area h2 {
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #333;
+    margin-bottom: 30px;
+}
+
+.tabs button {
+    width: 50%;
+    background: transparent;
+    color: #777;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.tabs button.active {
+    color: white;
+    border-bottom: 2px solid white;
+}
+
+form {
+    display: none;
+}
+
+form.active {
+    display: block;
+    animation: appear .4s ease;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+input {
+    width: 100%;
+    background: #080808;
+    color: white;
+    border: 1px solid #383838;
+    padding: 15px;
+    margin-bottom: 23px;
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: white;
+}
+
+input::placeholder {
+    color: #666;
+}
+
+.submit {
+    width: 100%;
+    background: white;
+    color: black;
+    border: 1px solid white;
+    padding: 17px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit:hover {
+    background: transparent;
+    color: white;
+}
+
+.note {
+    text-align: center;
+    font-size: 11px;
+    color: #777;
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #252525;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    header {
+        padding: 0 5%;
+    }
+
+    .header-text {
+        display: none;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+        padding: 50px 6%;
+        gap: 45px;
+    }
+
+    .intro h1 {
+        font-size: 60px;
+    }
+
+    .login-area {
+        max-width: 100%;
+    }
+
+    footer {
+        padding: 20px 5%;
+    }
+}
+
+/* BRAND BOXES */
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+.brand-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px 20px;
+    text-align: center;
+    border: 1px solid #777;
+    background: #101010;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    cursor: pointer;
+    opacity: 0;
+    animation: brandAppear 0.9s ease forwards;
+    transition: 0.4s ease;
+}
+
+.ellora {
+    animation-delay: 0.2s;
+}
+
+.gravoz {
+    animation-delay: 0.8s;
+}
+
+.jackrob {
+    animation-delay: 1.4s;
+}
+
+.brand-box:hover {
+    background: rgb(231, 225, 225);
+    color: black;
+    border-color: rgb(210, 204, 204);
+    transform: translateX(12px) scale(1.03);
+    letter-spacing: 11px;
+}
+
+@keyframes brandAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ZELVORA<span>.</span></div>
+    <div class="header-text">THE FOOTWEAR EXPERIENCE</div>
+</header>
+
+<main class="main">
+
+    <section class="intro">
+
+        
+<section class="intro">
+
+    <div class="brand-box ellora">
+        ELLORA
+    </div>
+
+    <div class="brand-box gravoz">
+        GRAVOZ
+    </div>
+
+    <div class="brand-box jackrob">
+        JACKROB
+    </div>
+
+</section>
+
+</section>
+
+    <section class="login-area">
+
+        <h2>WELCOME.</h2>
+        <p class="subtitle">Your journey starts here.</p>
+
+        <div class="tabs">
+
+            <button id="loginTab" class="active"
+                onclick="showForm('login')">
+                LOGIN
+            </button>
+
+            <button id="registerTab"
+                onclick="showForm('register')">
+                REGISTER
+            </button>
+
+        </div>
+
+        <!-- LOGIN -->
+
+        <form id="loginForm" class="active">
+
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="loginEmail"
+                placeholder="Enter your email" required>
+
+            <label>PASSWORD</label>
+            <input type="password" id="loginPassword"
+                placeholder="Enter your password" required>
+
+            <button type="submit" class="submit">
+                SIGN IN →
+            </button>
+
+            <p class="note">
+                Welcome back to ZELVORA.
+            </p>
+
+        </form>
+
+        <!-- REGISTER -->
+
+        <form id="registerForm">
+
+            <label>FULL NAME</label>
+            <input type="text" id="regName"
+                placeholder="Enter your name" required>
+
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="regEmail"
+                placeholder="Enter your email" required>
+
+            <label>PASSWORD</label>
+            <input type="password" id="regPassword"
+                placeholder="Create password"
+                minlength="6" required>
+
+            <label>CONFIRM PASSWORD</label>
+            <input type="password" id="regConfirm"
+                placeholder="Confirm password" required>
+
+            <button type="submit" class="submit">
+                CREATE ACCOUNT →
+            </button>
+
+            <p class="note">
+                Become a part of ZELVORA.
+            </p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <span>ZELVORA © 2026</span>
+    <span>ELLORA | GRAVOZ | JACKROB</span>
+    <span>STEP INTO YOUR STYLE</span>
+</footer>
+
+<script>
+
+function showForm(type) {
+
+    document.getElementById("loginForm")
+        .classList.toggle("active", type === "login");
+
+    document.getElementById("registerForm")
+        .classList.toggle("active", type === "register");
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", type === "login");
+
+    document.getElementById("registerTab")
+        .classList.toggle("active", type === "register");
+}
+
+// REGISTER
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("regName").value;
+    let email = document.getElementById("regEmail").value;
+    let password = document.getElementById("regPassword").value;
+    let confirm = document.getElementById("regConfirm").value;
+
+    if(password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let users = JSON.parse(
+        localStorage.getItem("zelvoraUsers")
+    ) || [];
+
+    if(users.some(user => user.email === email)) {
+        alert("Account already exists!");
+        return;
+    }
+
+    users.push({name, email, password});
+
+    localStorage.setItem(
+        "zelvoraUsers",
+        JSON.stringify(users)
+    );
+
+    alert("Registration successful! Please login.");
+
+    this.reset();
+    showForm("login");
+
+});
+
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let users = JSON.parse(
+        localStorage.getItem("zelvoraUsers")
+    ) || [];
+
+    let user = users.find(
+        u => u.email === email && u.password === password
+    );
+
+    if(user) {
+
+        localStorage.setItem("zelvoraLoggedIn", user.name);
+
+        window.location.href = "home.html";
+
+    } else {
+
+        alert("Invalid email or password!");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
